@@ -184,44 +184,37 @@ function FireworksBackground() {
 function GeometryBackground() {
   return (
     <motion.div 
-      className="absolute inset-0 bg-gradient-to-br from-violet-900 via-fuchsia-950 to-emerald-900 overflow-hidden"
+      className="absolute inset-0 bg-slate-950 overflow-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 1 }}
     >
-       {/* Bright, Vivid Anniversary Gradient (Forest Green & Lavender) - Enhanced Visibility */}
+       {/* Fluid Nebula/Lava Lamp Effect (Lavender & Forest Green) */}
        
-       {/* Lavender/Purple Orb */}
+       {/* Layer 1: Clockwise Rotation */}
        <motion.div 
-         className="absolute top-[-10%] left-[-10%] w-[90%] h-[90%] bg-purple-500/50 rounded-full blur-[100px]"
-         animate={{ 
-           scale: [1, 1.2, 1], 
-           x: [0, 50, 0], 
-           y: [0, 30, 0],
-           opacity: [0.5, 0.7, 0.5] 
-         }}
-         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-       />
-       
-       {/* Forest Green Orb */}
+         className="absolute inset-[-50%]"
+         animate={{ rotate: 360 }}
+         transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+       >
+          {/* Lavender/Purple Gradient */}
+          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-purple-500/40 via-transparent to-transparent blur-[120px] rounded-full transform scale-150" />
+          {/* Forest Green Gradient */}
+          <div className="absolute bottom-0 right-0 w-full h-full bg-gradient-to-tl from-emerald-600/40 via-transparent to-transparent blur-[120px] rounded-full transform scale-150" />
+       </motion.div>
+
+       {/* Layer 2: Counter-Clockwise Rotation */}
        <motion.div 
-         className="absolute bottom-[-10%] right-[-10%] w-[90%] h-[90%] bg-emerald-500/50 rounded-full blur-[100px]"
-         animate={{ 
-           scale: [1, 1.3, 1], 
-           x: [0, -50, 0], 
-           y: [0, -30, 0],
-           opacity: [0.4, 0.6, 0.4]
-         }}
-         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-       />
-       
-       {/* Light Lavender Center Accent */}
-       <motion.div 
-         className="absolute top-[20%] left-[20%] w-[60%] h-[60%] bg-violet-400/40 rounded-full blur-[120px]"
-         animate={{ scale: [1, 1.1, 1], opacity: [0.4, 0.6, 0.4] }}
-         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-       />
+         className="absolute inset-[-50%]"
+         animate={{ rotate: -360 }}
+         transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+       >
+          {/* Light Lavender Accent */}
+          <div className="absolute top-1/4 right-1/4 w-3/4 h-3/4 bg-violet-400/30 blur-[100px] rounded-full" />
+          {/* Deep Green Accent */}
+          <div className="absolute bottom-1/4 left-1/4 w-3/4 h-3/4 bg-green-500/30 blur-[100px] rounded-full" />
+       </motion.div>
     </motion.div>
   );
 }
