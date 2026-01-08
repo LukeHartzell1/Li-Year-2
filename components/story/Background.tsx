@@ -23,26 +23,29 @@ export default function Background({ theme }: { theme: Theme }) {
 }
 
 function LoveBackground() {
-  // Generate random hearts
-  const hearts = Array.from({ length: 12 }).map((_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    scale: 0.5 + Math.random(),
-    duration: 20 + Math.random() * 20, // Slowed down significantly
-    delay: Math.random() * 10
-  }));
+  const [hearts, setHearts] = useState<any[]>([]);
+  const [shapes, setShapes] = useState<any[]>([]);
 
-  // Midground geometry
-  const shapes = Array.from({ length: 6 }).map((_, i) => ({
-    id: `shape-${i}`,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    size: 20 + Math.random() * 40,
-    duration: 25 + Math.random() * 20,
-    delay: Math.random() * 5,
-    type: i % 2 === 0 ? 'circle' : 'triangle'
-  }));
+  useEffect(() => {
+    setHearts(Array.from({ length: 12 }).map((_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      scale: 0.5 + Math.random(),
+      duration: 20 + Math.random() * 20,
+      delay: Math.random() * 10
+    })));
+
+    setShapes(Array.from({ length: 6 }).map((_, i) => ({
+      id: `shape-${i}`,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: 20 + Math.random() * 40,
+      duration: 25 + Math.random() * 20,
+      delay: Math.random() * 5,
+      type: i % 2 === 0 ? 'circle' : 'triangle'
+    })));
+  }, []);
 
   return (
     <motion.div 
@@ -100,22 +103,26 @@ function LoveBackground() {
 }
 
 function DarkBackground() {
-  const stars = Array.from({ length: 30 }).map((_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    size: 1 + Math.random() * 3,
-    duration: 3 + Math.random() * 4
-  }));
+  const [stars, setStars] = useState<any[]>([]);
+  const [debris, setDebris] = useState<any[]>([]);
 
-  // Add some floating geometric debris
-  const debris = Array.from({ length: 5 }).map((_, i) => ({
-    id: `debris-${i}`,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    rotation: Math.random() * 360,
-    duration: 20 + Math.random() * 10
-  }));
+  useEffect(() => {
+    setStars(Array.from({ length: 30 }).map((_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: 1 + Math.random() * 3,
+      duration: 3 + Math.random() * 4
+    })));
+
+    setDebris(Array.from({ length: 5 }).map((_, i) => ({
+      id: `debris-${i}`,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      rotation: Math.random() * 360,
+      duration: 20 + Math.random() * 10
+    })));
+  }, []);
 
   return (
     <motion.div 
@@ -160,14 +167,17 @@ function DarkBackground() {
 }
 
 function FireworksBackground() {
-  // Simple radial pulses simulating fireworks
-  const fireworks = Array.from({ length: 8 }).map((_, i) => ({
-    id: i,
-    x: 10 + Math.random() * 80,
-    y: 10 + Math.random() * 80,
-    color: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'][Math.floor(Math.random() * 5)],
-    delay: Math.random() * 3
-  }));
+  const [fireworks, setFireworks] = useState<any[]>([]);
+
+  useEffect(() => {
+    setFireworks(Array.from({ length: 8 }).map((_, i) => ({
+      id: i,
+      x: 10 + Math.random() * 80,
+      y: 10 + Math.random() * 80,
+      color: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'][Math.floor(Math.random() * 5)],
+      delay: Math.random() * 3
+    })));
+  }, []);
 
   return (
     <motion.div 
