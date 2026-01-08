@@ -110,12 +110,17 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
           <Heart className="w-20 h-20 text-white fill-white" />
         </motion.div>
         
+        {/* Reverted to motion.h1 to preserve gradient text */}
         {data.title && (
-          <AnimatedText 
-            text={data.title} 
+          <motion.h1 
             className="text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-300 leading-tight"
-            delay={1.2}
-          />
+            variants={blurIn}
+            custom={1.2}
+            initial="hidden"
+            animate="visible"
+          >
+            {data.title}
+          </motion.h1>
         )}
         
         <motion.p 
@@ -133,8 +138,6 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
 
   // -- STAT SLIDE --
   if (data.type === 'stat') {
-    // Revert to left align and bigger text (text-6xl or larger)
-    // But keep auto-size for extremely long text like "photoshoots"
     const isLongStat = (data.stat?.length || 0) > 25; 
 
     return (
@@ -506,6 +509,7 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
            initial={{ scale: 0, opacity: 0 }}
            animate={{ 
              opacity: 1, // Fixed opacity
+             scale: 1, // Ensure scale stays at 1
              filter: [
                "hue-rotate(0deg) drop-shadow(0 0 30px rgba(236,72,153,0.5))",
                "hue-rotate(45deg) drop-shadow(0 0 50px rgba(236,72,153,0.8))",

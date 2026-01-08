@@ -28,7 +28,7 @@ export interface SlideData {
     revealText?: string;
     stats?: { label: string; value: string }[];
   };
-  theme?: 'love' | 'dark' | 'fireworks';
+  theme?: 'love' | 'dark' | 'fireworks' | 'geometry';
 }
 
 export const slides: SlideData[] = [
@@ -84,7 +84,7 @@ export const slides: SlideData[] = [
     duration: 10,
     stat: '263 miles traveled for photoshoots',
     text: '…and I still got yelled at for the pictures.',
-    theme: 'love'
+    theme: 'geometry'
   },
   {
     id: 'restaurant-level-up',
@@ -92,7 +92,7 @@ export const slides: SlideData[] = [
     duration: 8,
     title: 'You ate at 177 restaurants…',
     text: '…but these ones really stood out.',
-    theme: 'love'
+    theme: 'geometry'
   },
   {
     id: 'frequent-plays',
@@ -101,7 +101,7 @@ export const slides: SlideData[] = [
     title: 'Most Frequent Plays',
     list: ['Taco Bell', 'Matcha Maiko', 'Dagu'],
     text: 'We were nothing if not consistent…',
-    theme: 'love'
+    theme: 'geometry'
   },
   {
     id: 'best-ones',
@@ -109,7 +109,7 @@ export const slides: SlideData[] = [
     duration: 10,
     title: 'But the BEST Ones Were…',
     list: ['Tabla', 'MonChef 92', 'Haru Ichiban'],
-    theme: 'love'
+    theme: 'geometry'
   },
   {
     id: 'halloween',
@@ -124,7 +124,7 @@ export const slides: SlideData[] = [
       tag: '#viralforareason ;P'
     },
     text: '0% chance we were ever “low effort.”',
-    theme: 'love'
+    theme: 'dark'
   },
   {
     id: 'memes',
@@ -136,7 +136,7 @@ export const slides: SlideData[] = [
       honorableMention: 'Honorable mention: The girl in the red shirt that was a little too “excited”…',
       tinyLine: '(though only one of us ever found that funny…)'
     },
-    theme: 'love'
+    theme: 'dark'
   },
   {
     id: 'love-island',
