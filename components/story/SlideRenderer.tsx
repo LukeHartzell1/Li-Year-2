@@ -74,12 +74,12 @@ const wordVariants = {
   }
 };
 
-const AnimatedText = ({ text, className, delay = 0 }: { text: string, className?: string, delay?: number }) => {
+const AnimatedText = ({ text, className, delay = 0, center = true }: { text: string, className?: string, delay?: number, center?: boolean }) => {
   const words = text.split(" ");
   
   return (
     <motion.div 
-      className={cn("flex flex-wrap justify-center gap-x-2 gap-y-1", className)}
+      className={cn("flex flex-wrap gap-x-2 gap-y-1", center ? "justify-center" : "justify-start", className)}
       variants={sentenceVariants}
       initial="hidden"
       animate="visible"
@@ -133,10 +133,12 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
 
   // -- STAT SLIDE --
   if (data.type === 'stat') {
-    const isLongStat = (data.stat?.length || 0) > 20;
+    // Revert to left align and bigger text (text-6xl or larger)
+    // But keep auto-size for extremely long text like "photoshoots"
+    const isLongStat = (data.stat?.length || 0) > 25; 
 
     return (
-      <div className="h-full flex flex-col justify-center px-4">
+      <div className="h-full flex flex-col justify-center px-4 items-start text-left">
         {data.title && (
           <motion.h2 
             className="text-3xl font-bold mb-10 text-pink-200"
@@ -150,27 +152,28 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
         )}
         
         {data.stat && (
-          <div className="mb-8 drop-shadow-lg">
+          <div className="mb-8 drop-shadow-lg w-full">
              <AnimatedText 
                text={data.stat}
-               className={cn("font-black leading-tight tracking-tight text-white", isLongStat ? "text-4xl" : "text-6xl")}
+               className={cn("font-black leading-tight tracking-tight text-white", isLongStat ? "text-5xl" : "text-7xl")}
                delay={data.title ? 1.5 : 0.5}
+               center={false} // Left align
              />
           </div>
         )}
         
         {data.extra?.stats && (
-           <div className="space-y-8 mb-10">
+           <div className="space-y-10 mb-10 w-full">
              {data.extra.stats.map((s, i) => (
                <motion.div 
                  key={i}
                  variants={slideUp}
-                 custom={2 + i * 0.8}
+                 custom={2 + i * 1.2} // Increased stagger
                  initial="hidden"
                  animate="visible"
                >
-                 <div className="text-5xl font-bold mb-2">{s.value}</div>
-                 <div className="text-2xl text-white/60">{s.label}</div>
+                 <div className="text-6xl font-bold mb-2">{s.value}</div>
+                 <div className="text-3xl text-white/60">{s.label}</div>
                </motion.div>
              ))}
            </div>
@@ -191,7 +194,7 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
         <motion.p 
           className="text-2xl italic text-white/80 border-l-4 border-pink-500 pl-6 py-2"
           variants={slideUp}
-          custom={2.5 + (data.extra?.stats?.length || 0) * 0.5}
+          custom={2.5 + (data.extra?.stats?.length || 0) * 0.8}
           initial="hidden"
           animate="visible"
         >
@@ -276,10 +279,9 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
         <div className="space-y-8 flex-1">
           {listItems.map((item, i) => {
             const rank = i + 1;
-            // Standard Reveal: 1 -> 2 -> 3
-            // i=0 (Rank 1): Delay small
-            // i=2 (Rank 3): Delay large
-            const delay = 1.5 + i * 1.5;
+            // Reveal 1 -> 2 -> 3
+            // Increased delay slightly
+            const delay = 1.5 + i * 1.8;
 
             return (
               <motion.div
@@ -301,7 +303,7 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
           <motion.div 
             className="mt-10 text-lg text-white/70 p-6 bg-white/5 rounded-2xl border border-white/5 backdrop-blur-sm"
             variants={blurIn}
-            custom={1.5 + listItems.length * 1.5 + 1}
+            custom={1.5 + listItems.length * 1.8 + 1}
             initial="hidden"
             animate="visible"
           >
@@ -314,7 +316,7 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
            <motion.p 
              className="mt-10 text-xl italic text-white/80"
              variants={slideUp}
-             custom={1.5 + listItems.length * 1.5 + 1}
+             custom={1.5 + listItems.length * 1.8 + 1}
              initial="hidden"
              animate="visible"
            >
@@ -503,7 +505,6 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
            className="text-[10rem] font-black bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 leading-none filter drop-shadow-[0_0_30px_rgba(236,72,153,0.5)]"
            initial={{ scale: 0, opacity: 0 }}
            animate={{ 
-             scale: [1, 1.1, 1], // Subtle pulse
              opacity: 1, // Fixed opacity
              filter: [
                "hue-rotate(0deg) drop-shadow(0 0 30px rgba(236,72,153,0.5))",
