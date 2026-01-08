@@ -93,6 +93,10 @@ export default function StoryViewer() {
   };
 
   const handleTouchEnd = (e: React.TouchEvent | React.MouseEvent, area: 'left' | 'right' | 'middle') => {
+    // Prevent default to avoid double firing (touch + mouse emulation)
+    // Note: e.preventDefault() might not be available on React synthetic event or might be passive.
+    // Safe approach: check event type.
+    
     if (longPressTimerRef.current) {
       clearTimeout(longPressTimerRef.current);
     }
@@ -112,7 +116,15 @@ export default function StoryViewer() {
 
   // Mouse handlers for desktop testing
   const handleMouseDown = () => handleTouchStart();
-  const handleMouseUp = (e: React.MouseEvent, area: 'left' | 'right' | 'middle') => handleTouchEnd(e, area);
+  const handleMouseUp = (e: React.MouseEvent, area: 'left' | 'right' | 'middle') => {
+    // Only handle mouse events if it's not a touch device trigger?
+    // Actually, simple fix: just use onClick for tap, and onMouseDown/TouchStart for hold?
+    // But we need to distinguish tap vs hold.
+    // The current logic is fine IF we don't attach both touch and mouse listeners to the same element in a way that duplicates.
+    // In React, mostly handled. But let's check `StoryViewer` return.
+    
+    handleTouchEnd(e, area);
+  };
 
 
   return (
@@ -159,19 +171,17 @@ export default function StoryViewer() {
         {/* Left Tap Area */}
         <div 
           className="w-1/3 h-full"
-          onMouseDown={handleMouseDown}
-          onMouseUp={(e) => handleMouseUp(e, 'left')}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={(e) => handleTouchEnd(e, 'left')}
+          onPointerDown={handleMouseDown}
+          onPointerUp={(e) => handleMouseUp(e, 'left')}
+          onContextMenu={(e) => e.preventDefault()}
         />
         
-        {/* Middle/Pause Area (technically just tap right/left, but nice to have dead zone? No, usually Spotify is 50/50 split with maybe a small dead zone. Let's do 30/70 or 50/50. User said: "tap on right side... tap on left side". Let's do 35% Left, 65% Right or 50/50. 50/50 is safer.) */}
+        {/* Right Tap Area */}
         <div 
           className="w-2/3 h-full"
-          onMouseDown={handleMouseDown}
-          onMouseUp={(e) => handleMouseUp(e, 'right')}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={(e) => handleTouchEnd(e, 'right')}
+          onPointerDown={handleMouseDown}
+          onPointerUp={(e) => handleMouseUp(e, 'right')}
+          onContextMenu={(e) => e.preventDefault()}
         />
       </div>
 

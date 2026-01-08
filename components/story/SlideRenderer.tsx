@@ -56,36 +56,37 @@ const sentenceVariants = {
     opacity: 1,
     transition: { 
       delayChildren: delay, 
-      staggerChildren: 0.08 
+      staggerChildren: 0.05 
     }
   })
 };
 
-const letterVariants = {
-  hidden: { opacity: 0, y: 20, rotateX: 90 },
+const wordVariants = {
+  hidden: { opacity: 0, y: 20, filter: 'blur(8px)' },
   visible: {
     opacity: 1,
     y: 0,
-    rotateX: 0,
-    transition: { type: "spring" as const, damping: 12, stiffness: 200 }
+    filter: 'blur(0px)',
+    transition: { 
+      duration: 0.8,
+      ease: [0.2, 0.65, 0.3, 0.9] as const
+    }
   }
 };
 
 const AnimatedText = ({ text, className, delay = 0 }: { text: string, className?: string, delay?: number }) => {
-  // Split by words first to keep them together, or characters for cooler effect.
-  // Let's do words to be safe with wrapping.
   const words = text.split(" ");
   
   return (
     <motion.div 
-      className={cn("flex flex-wrap justify-center gap-x-2 gap-y-1 perspective-1000", className)}
+      className={cn("flex flex-wrap justify-center gap-x-2 gap-y-1", className)}
       variants={sentenceVariants}
       initial="hidden"
       animate="visible"
       custom={delay}
     >
       {words.map((word, i) => (
-        <motion.span key={i} variants={letterVariants} className="inline-block transform-style-3d">
+        <motion.span key={i} variants={wordVariants} className="inline-block">
           {word}
         </motion.span>
       ))}
@@ -258,12 +259,7 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
 
   // -- LIST SLIDE --
   if (data.type === 'list') {
-    // We want to DISPLAY 1, 2, 3 (top to bottom)
-    // But REVEAL 3, 2, 1 (Rank 3 first, Rank 1 last)
-    
-    // Normal order for rendering: [Rank 1, Rank 2, Rank 3] (from data.list)
     const listItems = data.list || [];
-    const totalItems = listItems.length;
 
     return (
       <div className="h-full flex flex-col pt-24 px-6">
@@ -280,20 +276,10 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
         <div className="space-y-8 flex-1">
           {listItems.map((item, i) => {
             const rank = i + 1;
-            // Delay logic:
-            // i=0 (Rank 1): Should reveal LAST. Delay = Base + (Total - 1 - i) * Step? No.
-            // We want Rank 3 (index 2) to reveal FIRST.
-            // We want Rank 1 (index 0) to reveal LAST.
-            
-            // index 2 -> delay small
-            // index 0 -> delay large
-            // delay = Base + (totalItems - 1 - i) * step
-            
-            // Example: Total 3.
-            // i=2: (3-1-2) = 0 * step. (Earliest)
-            // i=0: (3-1-0) = 2 * step. (Latest)
-            
-            const delay = 1.5 + (totalItems - 1 - i) * 1.5;
+            // Standard Reveal: 1 -> 2 -> 3
+            // i=0 (Rank 1): Delay small
+            // i=2 (Rank 3): Delay large
+            const delay = 1.5 + i * 1.5;
 
             return (
               <motion.div
@@ -315,7 +301,7 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
           <motion.div 
             className="mt-10 text-lg text-white/70 p-6 bg-white/5 rounded-2xl border border-white/5 backdrop-blur-sm"
             variants={blurIn}
-            custom={1.5 + totalItems * 1.5 + 1}
+            custom={1.5 + listItems.length * 1.5 + 1}
             initial="hidden"
             animate="visible"
           >
@@ -328,7 +314,7 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
            <motion.p 
              className="mt-10 text-xl italic text-white/80"
              variants={slideUp}
-             custom={1.5 + totalItems * 1.5 + 1}
+             custom={1.5 + listItems.length * 1.5 + 1}
              initial="hidden"
              animate="visible"
            >
@@ -444,26 +430,25 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
            <motion.div 
               initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: [0, 1.5, 1.2], opacity: [0, 0.4, 0.2] }}
-              transition={{ duration: 3, ease: "easeOut" }}
+              animate={{ scale: [0, 1.2, 1], opacity: [0, 0.3, 0.15] }}
+              transition={{ duration: 2, ease: "easeOut" }}
               className="text-pink-600/30"
            >
-              {/* Reduced size to prevent clipping issues on some screens, or rely on flex center */}
-              <Heart size={300} fill="currentColor" />
+              <Heart size={500} fill="currentColor" />
            </motion.div>
         </div>
 
-        <div className="relative z-10">
+        <div className="relative z-10 max-w-md">
           <AnimatedText 
             text={data.title || ""}
-            className="text-6xl font-black mb-12 leading-tight drop-shadow-[0_0_25px_rgba(236,72,153,0.8)]"
+            className="text-5xl font-black mb-8 leading-tight drop-shadow-[0_0_25px_rgba(236,72,153,0.8)]"
             delay={0.5}
           />
         </div>
         
         {data.text && (
            <motion.p 
-             className="text-3xl font-light text-white/90 leading-relaxed relative z-10"
+             className="text-2xl font-light text-white/90 leading-relaxed relative z-10"
              variants={slideUp}
              custom={2}
              initial="hidden"
@@ -519,8 +504,7 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
            initial={{ scale: 0, opacity: 0 }}
            animate={{ 
              scale: [1, 1.1, 1], // Subtle pulse
-             opacity: 1,
-             // Removed rotation loop, kept color shift/glow
+             opacity: 1, // Fixed opacity
              filter: [
                "hue-rotate(0deg) drop-shadow(0 0 30px rgba(236,72,153,0.5))",
                "hue-rotate(45deg) drop-shadow(0 0 50px rgba(236,72,153,0.8))",
@@ -528,7 +512,7 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
              ]
            }}
            transition={{ 
-             delay: 3.5, // Increased delay significantly
+             delay: 3.5, 
              duration: 4, 
              times: [0, 0.5, 1],
              repeat: Number.POSITIVE_INFINITY,
