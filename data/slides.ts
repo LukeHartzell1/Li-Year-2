@@ -212,7 +212,7 @@ export const slides: SlideData[] = [
     id: 'final',
     type: 'final',
     duration: 10,
-    title: 'I love you, Ivey :)',
+    title: 'I love you, ivey :)',
     theme: 'love'
   }
 ];

@@ -217,34 +217,44 @@ function FireworksBackground() {
 function GeometryBackground() {
   return (
     <motion.div 
-      className="absolute inset-0 bg-indigo-950"
+      className="absolute inset-0 bg-slate-900 overflow-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 1 }}
     >
-       {/* Rotating triangles and circles */}
+       {/* Subtle breathing gradient background (Purple & Green) */}
+       
+       {/* Purple Orb */}
        <motion.div 
-         className="absolute top-1/4 left-1/4 text-white/10"
-         animate={{ rotate: 360, scale: [1, 1.2, 1] }}
-         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-       >
-         <Triangle size={150} />
-       </motion.div>
+         className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] bg-purple-500/30 rounded-full blur-[100px]"
+         animate={{ 
+           scale: [1, 1.2, 1], 
+           x: [0, 50, 0], 
+           y: [0, 30, 0],
+           opacity: [0.3, 0.5, 0.3] 
+         }}
+         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+       />
+       
+       {/* Green Orb */}
        <motion.div 
-         className="absolute bottom-1/4 right-1/4 text-white/10"
-         animate={{ rotate: -360, scale: [1, 1.5, 1] }}
-         transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-       >
-         <Circle size={100} />
-       </motion.div>
+         className="absolute bottom-[-20%] right-[-20%] w-[80%] h-[80%] bg-green-500/20 rounded-full blur-[100px]"
+         animate={{ 
+           scale: [1, 1.3, 1], 
+           x: [0, -50, 0], 
+           y: [0, -30, 0],
+           opacity: [0.2, 0.4, 0.2]
+         }}
+         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+       />
+       
+       {/* Center Accent */}
        <motion.div 
-         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/5"
-         animate={{ rotate: 180 }}
-         transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-       >
-         <Hexagon size={300} />
-       </motion.div>
+         className="absolute top-[30%] left-[30%] w-[60%] h-[60%] bg-indigo-500/10 rounded-full blur-[120px]"
+         animate={{ scale: [1, 1.1, 1], opacity: [0.2, 0.4, 0.2] }}
+         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+       />
     </motion.div>
   );
 }
