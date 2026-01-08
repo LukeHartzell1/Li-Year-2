@@ -63,17 +63,17 @@ export default function StoryViewer() {
   }, [isPaused, currentSlide.duration, currentSlideIndex]);
 
   const goToNextSlide = useCallback(() => {
+    setIsPaused(false); // Ensure we unpause if we were paused
     if (currentSlideIndex < slides.length - 1) {
       setCurrentSlideIndex(prev => prev + 1);
     } else {
-      // End of story - loop or stop? 
-      // For now, stop at 100% on the last slide or loop? 
-      // User didn't specify. Let's stay on the last slide.
+      // End of story
       setIsPaused(true);
     }
   }, [currentSlideIndex]);
 
   const goToPrevSlide = useCallback(() => {
+    setIsPaused(false); // Ensure we unpause
     if (currentSlideIndex > 0) {
       setCurrentSlideIndex(prev => prev - 1);
     } else {

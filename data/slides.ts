@@ -193,7 +193,7 @@ export const slides: SlideData[] = [
     id: 'headline',
     type: 'text',
     duration: 8,
-    title: 'The real headline',
+    // title: 'The real headline', // Removed title
     text: 'But the most important thing coming…',
     theme: 'love'
   },
