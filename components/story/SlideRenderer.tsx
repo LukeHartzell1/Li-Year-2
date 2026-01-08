@@ -1,30 +1,52 @@
 "use client";
 
 import { SlideData } from '@/data/slides';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Heart, Camera, MapPin, Utensils, Award, Smile, TrendingUp, Infinity, Play } from 'lucide-react';
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
+// Creative transitions
+const blurIn: Variants = {
+  hidden: { opacity: 0, filter: 'blur(10px)', scale: 0.95 },
+  visible: (delay: number = 0) => ({
     opacity: 1,
-    y: 0,
+    filter: 'blur(0px)',
+    scale: 1,
     transition: {
-      delay: i * 0.5 + 0.5, // Staggered start
-      duration: 0.6,
-      ease: "easeOut" as const
+      delay,
+      duration: 1.2,
+      ease: [0.22, 1, 0.36, 1]
     }
   })
 };
 
-const textVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { 
-    opacity: 1, 
+const slideUp: Variants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: (delay: number = 0) => ({
+    opacity: 1,
     y: 0,
-    transition: { delay: 0.2, duration: 0.6 }
-  }
+    transition: {
+      delay,
+      duration: 1,
+      type: "spring",
+      damping: 20,
+      stiffness: 100
+    }
+  })
+};
+
+const popIn: Variants = {
+  hidden: { opacity: 0, scale: 0 },
+  visible: (delay: number = 0) => ({
+    opacity: 1,
+    scale: 1,
+    transition: {
+      delay,
+      type: "spring",
+      stiffness: 260,
+      damping: 20
+    }
+  })
 };
 
 export default function SlideRenderer({ data }: { data: SlideData }) {
@@ -32,19 +54,21 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
   // -- COVER SLIDE --
   if (data.type === 'cover') {
     return (
-      <div className="h-full flex flex-col justify-center items-center text-center space-y-8">
+      <div className="h-full flex flex-col justify-center items-center text-center space-y-12">
         <motion.div
-           initial={{ scale: 0 }}
-           animate={{ scale: 1 }}
-           transition={{ type: "spring", stiffness: 260, damping: 20 }}
-           className="w-32 h-32 bg-pink-500 rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(255,107,156,0.6)]"
+           variants={popIn}
+           custom={0.5}
+           initial="hidden"
+           animate="visible"
+           className="w-40 h-40 bg-pink-500 rounded-full flex items-center justify-center mb-6 shadow-[0_0_50px_rgba(255,107,156,0.8)]"
         >
-          <Heart className="w-16 h-16 text-white fill-white" />
+          <Heart className="w-20 h-20 text-white fill-white" />
         </motion.div>
         
         <motion.h1 
-          className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-300 to-purple-300"
-          variants={textVariants}
+          className="text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-300 leading-tight"
+          variants={blurIn}
+          custom={1.2}
           initial="hidden"
           animate="visible"
         >
@@ -52,10 +76,11 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
         </motion.h1>
         
         <motion.p 
-          className="text-2xl font-light text-white/90"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
+          className="text-3xl font-light text-white/90 tracking-wide"
+          variants={slideUp}
+          custom={2.5}
+          initial="hidden"
+          animate="visible"
         >
           {data.subtitle}
         </motion.p>
@@ -69,8 +94,9 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
       <div className="h-full flex flex-col justify-center px-4">
         {data.title && (
           <motion.h2 
-            className="text-2xl font-semibold mb-8 text-pink-200"
-            variants={textVariants}
+            className="text-3xl font-bold mb-10 text-pink-200"
+            variants={slideUp}
+            custom={0.5}
             initial="hidden"
             animate="visible"
           >
@@ -79,26 +105,27 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
         )}
         
         <motion.div 
-          className="text-5xl font-black mb-6 leading-tight tracking-tight"
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.3, type: "spring" }}
+          className="text-6xl font-black mb-8 leading-tight tracking-tight text-white drop-shadow-lg"
+          variants={blurIn}
+          custom={data.title ? 1.5 : 0.5}
+          initial="hidden"
+          animate="visible"
         >
           {data.stat}
         </motion.div>
         
         {data.extra?.stats && (
-           <div className="space-y-6 mb-8">
+           <div className="space-y-8 mb-10">
              {data.extra.stats.map((s, i) => (
                <motion.div 
                  key={i}
-                 custom={i}
-                 variants={itemVariants}
+                 variants={slideUp}
+                 custom={2 + i * 0.8}
                  initial="hidden"
                  animate="visible"
                >
-                 <div className="text-4xl font-bold">{s.value}</div>
-                 <div className="text-xl text-white/60">{s.label}</div>
+                 <div className="text-5xl font-bold mb-2">{s.value}</div>
+                 <div className="text-2xl text-white/60">{s.label}</div>
                </motion.div>
              ))}
            </div>
@@ -106,30 +133,33 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
 
         {data.extra?.badge && (
           <motion.div 
-            className="self-start bg-yellow-500/20 text-yellow-300 border border-yellow-500/50 px-4 py-2 rounded-full font-bold mb-6 flex items-center gap-2"
-            initial={{ x: -20, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 1 }}
+            className="self-start bg-yellow-500/20 text-yellow-300 border border-yellow-500/50 px-6 py-3 rounded-full font-bold mb-8 flex items-center gap-2 text-lg shadow-lg shadow-yellow-500/10"
+            variants={popIn}
+            custom={3}
+            initial="hidden"
+            animate="visible"
           >
             {data.extra.badge}
           </motion.div>
         )}
 
         <motion.p 
-          className="text-xl italic text-white/80 border-l-4 border-pink-500 pl-4"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.8 }}
+          className="text-2xl italic text-white/80 border-l-4 border-pink-500 pl-6 py-2"
+          variants={slideUp}
+          custom={2.5 + (data.extra?.stats?.length || 0) * 0.5}
+          initial="hidden"
+          animate="visible"
         >
           {data.text}
         </motion.p>
 
         {data.extra?.tag && (
           <motion.div
-            className="mt-4 text-purple-400 font-mono"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2 }}
+            className="mt-6 text-purple-400 font-mono text-xl"
+            variants={blurIn}
+            custom={4}
+            initial="hidden"
+            animate="visible"
           >
             {data.extra.tag}
           </motion.div>
@@ -143,36 +173,39 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
     return (
       <div className="h-full flex flex-col items-center justify-center text-center">
         <motion.h3 
-           className="text-xl uppercase tracking-widest text-white/60 mb-10"
-           initial={{ opacity: 0 }}
-           animate={{ opacity: 1 }}
+           className="text-2xl uppercase tracking-[0.2em] text-white/60 mb-12"
+           variants={blurIn}
+           custom={0.5}
+           initial="hidden"
+           animate="visible"
         >
           {data.title}
         </motion.h3>
 
         <motion.div 
-           className="w-full aspect-square max-w-[300px] bg-gradient-to-tr from-purple-600 to-pink-600 rounded-2xl flex items-center justify-center mb-8 shadow-2xl relative overflow-hidden group"
+           className="w-full aspect-square max-w-[320px] bg-gradient-to-tr from-purple-600 to-pink-600 rounded-3xl flex items-center justify-center mb-10 shadow-2xl relative overflow-hidden group border border-white/10"
            initial={{ rotateY: 90, opacity: 0 }}
            animate={{ rotateY: 0, opacity: 1 }}
-           transition={{ delay: 0.5, duration: 0.8 }}
+           transition={{ delay: 1.5, duration: 1.2, type: "spring", bounce: 0.4 }}
         >
-           {/* Card content */}
            <div className="absolute inset-0 bg-black/20" />
            <motion.h1 
-             className="text-4xl font-black text-white relative z-10 p-4"
-             initial={{ scale: 0.5, opacity: 0 }}
-             animate={{ scale: 1, opacity: 1 }}
-             transition={{ delay: 1.2, type: "spring" }}
+             className="text-5xl font-black text-white relative z-10 p-4 leading-snug"
+             variants={popIn}
+             custom={2.5}
+             initial="hidden"
+             animate="visible"
            >
              {data.extra?.revealText}
            </motion.h1>
         </motion.div>
 
         <motion.p 
-          className="text-lg text-white/80 max-w-xs"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.8 }}
+          className="text-xl text-white/80 max-w-sm font-medium"
+          variants={slideUp}
+          custom={3.5}
+          initial="hidden"
+          animate="visible"
         >
           {data.text}
         </motion.p>
@@ -183,49 +216,53 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
   // -- LIST SLIDE --
   if (data.type === 'list') {
     return (
-      <div className="h-full flex flex-col pt-20 px-4">
+      <div className="h-full flex flex-col pt-24 px-6">
         <motion.h2 
-          className="text-3xl font-bold mb-10"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
+          className="text-4xl font-black mb-12"
+          variants={slideUp}
+          custom={0.5}
+          initial="hidden"
+          animate="visible"
         >
           {data.title}
         </motion.h2>
 
-        <div className="space-y-6 flex-1">
+        <div className="space-y-8 flex-1">
           {data.list?.map((item, i) => (
             <motion.div
               key={i}
-              custom={i}
-              variants={itemVariants}
+              variants={slideUp}
+              custom={1.5 + i * 1.2} // Slower stagger
               initial="hidden"
               animate="visible"
-              className="flex items-center gap-4 text-2xl font-medium"
+              className="flex items-center gap-6 text-3xl font-bold"
             >
-              <span className="text-pink-500 font-bold">{i + 1}</span>
-              <span>{item}</span>
+              <span className="text-pink-500 text-4xl">{i + 1}</span>
+              <span className="text-white/90">{item}</span>
             </motion.div>
           ))}
         </div>
 
         {data.extra?.honorableMention && (
           <motion.div 
-            className="mt-8 text-sm text-white/60 p-4 bg-white/5 rounded-lg"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: (data.list?.length || 0) * 0.5 + 1 }}
+            className="mt-10 text-lg text-white/70 p-6 bg-white/5 rounded-2xl border border-white/5 backdrop-blur-sm"
+            variants={blurIn}
+            custom={1.5 + (data.list?.length || 0) * 1.2 + 1}
+            initial="hidden"
+            animate="visible"
           >
-            <p>{data.extra.honorableMention}</p>
-            {data.extra.tinyLine && <p className="text-xs mt-1 italic opacity-50">{data.extra.tinyLine}</p>}
+            <p className="font-semibold">{data.extra.honorableMention}</p>
+            {data.extra.tinyLine && <p className="text-sm mt-2 italic opacity-50">{data.extra.tinyLine}</p>}
           </motion.div>
         )}
         
         {data.text && (
            <motion.p 
-             className="mt-8 text-lg italic text-white/80"
-             initial={{ opacity: 0 }}
-             animate={{ opacity: 1 }}
-             transition={{ delay: (data.list?.length || 0) * 0.5 + 1 }}
+             className="mt-10 text-xl italic text-white/80"
+             variants={slideUp}
+             custom={1.5 + (data.list?.length || 0) * 1.2 + 1}
+             initial="hidden"
+             animate="visible"
            >
              {data.text}
            </motion.p>
@@ -237,62 +274,90 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
   // -- COMPARISON SLIDE --
   if (data.type === 'comparison') {
     return (
-      <div className="h-full flex flex-col pt-20 px-4 items-center">
-        <motion.h2 className="text-3xl font-bold mb-12">{data.title}</motion.h2>
+      <div className="h-full flex flex-col pt-24 px-6 items-center">
+        <motion.h2 
+          className="text-4xl font-bold mb-16"
+          variants={blurIn}
+          custom={0.5}
+          initial="hidden"
+          animate="visible"
+        >
+          {data.title}
+        </motion.h2>
         
-        <div className="flex w-full items-end justify-between gap-4 h-64 mb-8">
+        <div className="flex w-full items-end justify-between gap-8 h-80 mb-10">
            {/* Left Bar */}
            <div className="flex-1 flex flex-col items-center justify-end h-full">
               <motion.div 
-                className="text-2xl font-bold mb-2"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
+                className="text-3xl font-bold mb-4"
+                variants={popIn}
+                custom={2}
+                initial="hidden"
+                animate="visible"
               >
                 {data.leftStat?.value}
               </motion.div>
               <motion.div 
-                className="w-full bg-gray-700 rounded-t-lg relative"
+                className="w-full bg-gray-700/80 rounded-t-2xl relative backdrop-blur-sm"
                 initial={{ height: 0 }}
                 animate={{ height: "10%" }} 
-                transition={{ delay: 0.2, duration: 1 }}
+                transition={{ delay: 1, duration: 1.5, ease: "circOut" }}
               />
-              <p className="mt-4 font-semibold text-white/70">{data.leftStat?.label}</p>
+              <motion.p 
+                className="mt-6 text-xl font-bold text-white/70"
+                variants={slideUp}
+                custom={2.5}
+                initial="hidden"
+                animate="visible"
+              >
+                {data.leftStat?.label}
+              </motion.p>
            </div>
 
            {/* Right Bar */}
            <div className="flex-1 flex flex-col items-center justify-end h-full relative">
               {data.rightStat?.isWinner && (
                  <motion.div 
-                   className="absolute -top-12 z-10"
-                   initial={{ scale: 0 }}
-                   animate={{ scale: 1 }}
-                   transition={{ delay: 1.5, type: 'spring' }}
+                   className="absolute -top-20 z-10"
+                   variants={popIn}
+                   custom={4}
+                   initial="hidden"
+                   animate="visible"
                  >
-                   <Award className="w-10 h-10 text-yellow-400 fill-yellow-400" />
+                   <Award className="w-16 h-16 text-yellow-400 fill-yellow-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.5)]" />
                  </motion.div>
               )}
               <motion.div 
-                className="text-2xl font-bold mb-2 text-pink-400"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
+                className="text-3xl font-bold mb-4 text-pink-400"
+                variants={popIn}
+                custom={3.5}
+                initial="hidden"
+                animate="visible"
               >
                 {data.rightStat?.value}
               </motion.div>
               <motion.div 
-                className="w-full bg-pink-500 rounded-t-lg"
+                className="w-full bg-pink-500 rounded-t-2xl shadow-[0_0_30px_rgba(236,72,153,0.3)]"
                 initial={{ height: 0 }}
                 animate={{ height: "100%" }} 
-                transition={{ delay: 0.5, duration: 1 }}
+                transition={{ delay: 1.5, duration: 2, ease: "circOut" }}
               />
-              <p className="mt-4 font-semibold text-white/70">{data.rightStat?.label}</p>
+              <motion.p 
+                className="mt-6 text-xl font-bold text-white/70"
+                variants={slideUp}
+                custom={4}
+                initial="hidden"
+                animate="visible"
+              >
+                {data.rightStat?.label}
+              </motion.p>
               {data.extra?.badge && (
                 <motion.div 
-                  className="absolute top-1/3 text-xs bg-yellow-500 text-black font-bold px-2 py-1 rounded rotate-12"
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1.8 }}
+                  className="absolute top-1/3 text-sm bg-yellow-500 text-black font-bold px-3 py-2 rounded-lg rotate-12 shadow-xl whitespace-nowrap"
+                  variants={popIn}
+                  custom={5}
+                  initial="hidden"
+                  animate="visible"
                 >
                   {data.extra.badge}
                 </motion.div>
@@ -309,19 +374,21 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
       <div className="h-full flex flex-col items-center justify-center text-center px-6">
         {data.title && (
           <motion.h1 
-            className="text-4xl font-bold mb-8 leading-tight"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            className="text-5xl font-black mb-12 leading-tight"
+            variants={blurIn}
+            custom={0.5}
+            initial="hidden"
+            animate="visible"
           >
             {data.title}
           </motion.h1>
         )}
         <motion.p 
-          className="text-2xl font-light text-white/90"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
+          className="text-3xl font-light text-white/90 leading-relaxed"
+          variants={slideUp}
+          custom={2}
+          initial="hidden"
+          animate="visible"
         >
           {data.text}
         </motion.p>
@@ -334,18 +401,21 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
     return (
       <div className="h-full flex flex-col items-center justify-center text-center">
          <motion.h2 
-           className="text-2xl font-medium mb-12 text-white/80"
-           initial={{ opacity: 0 }}
-           animate={{ opacity: 1 }}
+           className="text-3xl font-medium mb-16 text-white/80"
+           variants={blurIn}
+           custom={0.5}
+           initial="hidden"
+           animate="visible"
          >
            {data.text}
          </motion.h2>
 
          <motion.div
-           className="text-9xl font-black bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-500 to-red-500"
-           initial={{ scale: 0, opacity: 0, rotate: -180 }}
-           animate={{ scale: 1.5, opacity: 1, rotate: 0 }}
-           transition={{ delay: 1, duration: 1.5, type: "spring" }}
+           className="text-[12rem] font-black bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 leading-none"
+           variants={popIn}
+           custom={3}
+           initial="hidden"
+           animate="visible"
          >
            {data.extra?.revealText}
          </motion.div>

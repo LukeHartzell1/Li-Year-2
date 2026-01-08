@@ -1,14 +1,12 @@
 "use client";
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Star, Circle, Triangle } from 'lucide-react';
+import { Heart, Star, Circle, Triangle, Hexagon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 type Theme = 'love' | 'dark' | 'fireworks' | 'geometry' | undefined;
 
 export default function Background({ theme }: { theme: Theme }) {
-  // We can render different background layers based on theme
-  
   return (
     <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
       <AnimatePresence mode="wait">
@@ -26,13 +24,24 @@ export default function Background({ theme }: { theme: Theme }) {
 
 function LoveBackground() {
   // Generate random hearts
-  const hearts = Array.from({ length: 15 }).map((_, i) => ({
+  const hearts = Array.from({ length: 12 }).map((_, i) => ({
     id: i,
     x: Math.random() * 100,
     y: Math.random() * 100,
     scale: 0.5 + Math.random(),
-    duration: 10 + Math.random() * 20,
-    delay: Math.random() * 5
+    duration: 20 + Math.random() * 20, // Slowed down significantly
+    delay: Math.random() * 10
+  }));
+
+  // Midground geometry
+  const shapes = Array.from({ length: 6 }).map((_, i) => ({
+    id: `shape-${i}`,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    size: 20 + Math.random() * 40,
+    duration: 25 + Math.random() * 20,
+    delay: Math.random() * 5,
+    type: i % 2 === 0 ? 'circle' : 'triangle'
   }));
 
   return (
@@ -41,15 +50,38 @@ function LoveBackground() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 1 }}
+      transition={{ duration: 1.5 }}
     >
+      {/* Floating Geometry (Midground) */}
+      {shapes.map((s) => (
+        <motion.div
+          key={s.id}
+          className="absolute text-white/5"
+          style={{ left: `${s.x}%`, top: `${s.y}%` }}
+          animate={{
+            y: [0, -40, 0],
+            rotate: [0, 360],
+            opacity: [0.3, 0.6, 0.3],
+          }}
+          transition={{
+            duration: s.duration,
+            repeat: Infinity,
+            delay: s.delay,
+            ease: "linear"
+          }}
+        >
+          {s.type === 'circle' ? <Circle size={s.size} /> : <Triangle size={s.size} />}
+        </motion.div>
+      ))}
+
+      {/* Hearts (Foreground/Background mix) */}
       {hearts.map((h) => (
         <motion.div
           key={h.id}
           className="absolute text-pink-500/20"
           style={{ left: `${h.x}%`, top: `${h.y}%` }}
           animate={{
-            y: [0, -100, 0],
+            y: [0, -150, 0], // Longer travel
             opacity: [0, 1, 0],
             scale: [h.scale, h.scale * 1.2, h.scale]
           }}
@@ -73,7 +105,16 @@ function DarkBackground() {
     x: Math.random() * 100,
     y: Math.random() * 100,
     size: 1 + Math.random() * 3,
-    duration: 2 + Math.random() * 3
+    duration: 3 + Math.random() * 4
+  }));
+
+  // Add some floating geometric debris
+  const debris = Array.from({ length: 5 }).map((_, i) => ({
+    id: `debris-${i}`,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    rotation: Math.random() * 360,
+    duration: 20 + Math.random() * 10
   }));
 
   return (
@@ -104,18 +145,28 @@ function DarkBackground() {
           }}
         />
       ))}
+      
+      {debris.map((d) => (
+        <motion.div
+           key={d.id}
+           className="absolute border border-white/5 w-12 h-12 rounded-lg"
+           style={{ left: `${d.x}%`, top: `${d.y}%` }}
+           animate={{ rotate: [0, 360], y: [0, 50, 0] }}
+           transition={{ duration: d.duration, repeat: Infinity, ease: "linear" }}
+        />
+      ))}
     </motion.div>
   );
 }
 
 function FireworksBackground() {
   // Simple radial pulses simulating fireworks
-  const fireworks = Array.from({ length: 5 }).map((_, i) => ({
+  const fireworks = Array.from({ length: 8 }).map((_, i) => ({
     id: i,
-    x: 20 + Math.random() * 60,
-    y: 20 + Math.random() * 60,
+    x: 10 + Math.random() * 80,
+    y: 10 + Math.random() * 80,
     color: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'][Math.floor(Math.random() * 5)],
-    delay: Math.random() * 2
+    delay: Math.random() * 3
   }));
 
   return (
@@ -138,11 +189,11 @@ function FireworksBackground() {
             height: '10px'
           }}
           animate={{
-            scale: [0, 20],
+            scale: [0, 25],
             opacity: [1, 0]
           }}
           transition={{
-            duration: 2,
+            duration: 2.5,
             repeat: Infinity,
             delay: f.delay,
             ease: "easeOut"
@@ -165,17 +216,24 @@ function GeometryBackground() {
        {/* Rotating triangles and circles */}
        <motion.div 
          className="absolute top-1/4 left-1/4 text-white/10"
-         animate={{ rotate: 360 }}
+         animate={{ rotate: 360, scale: [1, 1.2, 1] }}
          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
        >
-         <Triangle size={100} />
+         <Triangle size={150} />
        </motion.div>
        <motion.div 
          className="absolute bottom-1/4 right-1/4 text-white/10"
-         animate={{ rotate: -360 }}
+         animate={{ rotate: -360, scale: [1, 1.5, 1] }}
          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
        >
-         <Circle size={80} />
+         <Circle size={100} />
+       </motion.div>
+       <motion.div 
+         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/5"
+         animate={{ rotate: 180 }}
+         transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+       >
+         <Hexagon size={300} />
        </motion.div>
     </motion.div>
   );

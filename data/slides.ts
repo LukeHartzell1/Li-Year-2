@@ -35,7 +35,7 @@ export const slides: SlideData[] = [
   {
     id: 'cover',
     type: 'cover',
-    duration: 5,
+    duration: 8,
     title: 'Our Year Wrapped',
     subtitle: 'Year 2 of Li',
     theme: 'love'
@@ -43,7 +43,7 @@ export const slides: SlideData[] = [
   {
     id: 'camera-roll',
     type: 'stat',
-    duration: 6,
+    duration: 10,
     stat: '32,487 photos taken',
     text: 'Lots of memories, not a whole lot of storage left.',
     theme: 'love'
@@ -51,7 +51,7 @@ export const slides: SlideData[] = [
   {
     id: 'side-eye',
     type: 'stat',
-    duration: 5,
+    duration: 8,
     stat: '163 side-eyes delivered',
     text: 'A love language, I suppose.',
     theme: 'love'
@@ -59,7 +59,7 @@ export const slides: SlideData[] = [
   {
     id: 'persona',
     type: 'persona',
-    duration: 7,
+    duration: 12,
     title: 'Your Couple Persona…',
     text: 'Primary activities: matcha, food, photos.',
     extra: {
@@ -70,7 +70,7 @@ export const slides: SlideData[] = [
   {
     id: 'photo-booth',
     type: 'stat',
-    duration: 6,
+    duration: 10,
     stat: '18 photo booth strips',
     text: 'Top 1% of couples that used a photobooth.',
     extra: {
@@ -81,7 +81,7 @@ export const slides: SlideData[] = [
   {
     id: 'shoot-commute',
     type: 'stat',
-    duration: 6,
+    duration: 10,
     stat: '263 miles traveled for photoshoots',
     text: '…and I still got yelled at for the pictures.',
     theme: 'love'
@@ -89,7 +89,7 @@ export const slides: SlideData[] = [
   {
     id: 'restaurant-level-up',
     type: 'text',
-    duration: 5,
+    duration: 8,
     title: 'You ate at 177 restaurants…',
     text: '…but these ones really stood out.',
     theme: 'love'
@@ -97,7 +97,7 @@ export const slides: SlideData[] = [
   {
     id: 'frequent-plays',
     type: 'list',
-    duration: 7,
+    duration: 12,
     title: 'Most Frequent Plays',
     list: ['Taco Bell', 'Matcha Maiko', 'Dagu'],
     text: 'We were nothing if not consistent…',
@@ -106,7 +106,7 @@ export const slides: SlideData[] = [
   {
     id: 'best-ones',
     type: 'list',
-    duration: 6,
+    duration: 10,
     title: 'But the BEST Ones Were…',
     list: ['Tabla', 'MonChef 92', 'Haru Ichiban'],
     theme: 'love'
@@ -114,7 +114,7 @@ export const slides: SlideData[] = [
   {
     id: 'halloween',
     type: 'stat',
-    duration: 8,
+    duration: 14,
     title: 'Halloween Was a Whole Season',
     extra: {
       stats: [
@@ -129,7 +129,7 @@ export const slides: SlideData[] = [
   {
     id: 'memes',
     type: 'list',
-    duration: 10,
+    duration: 15,
     title: 'Top Memes of the Year',
     list: ['Nailong', 'boy', 'Italian brainrot'],
     extra: {
@@ -141,7 +141,7 @@ export const slides: SlideData[] = [
   {
     id: 'love-island',
     type: 'stat',
-    duration: 6,
+    duration: 10,
     stat: '1,763 minutes watched',
     title: 'Love Island Watch Time',
     text: '…and many more minutes of Love Island TikToks watched and sent.',
@@ -150,7 +150,7 @@ export const slides: SlideData[] = [
   {
     id: 'matcha',
     type: 'stat',
-    duration: 7,
+    duration: 12,
     title: 'Matcha Meisters',
     extra: {
       stats: [
@@ -164,10 +164,10 @@ export const slides: SlideData[] = [
   {
     id: 'crawfish',
     type: 'comparison',
-    duration: 7,
+    duration: 12,
     title: 'Crawfish Eaten',
-    leftStat: { label: 'You', value: 3 },
-    rightStat: { label: 'Her', value: 993, isWinner: true },
+    leftStat: { label: 'Luke', value: 3 },
+    rightStat: { label: 'Ivey', value: 993, isWinner: true },
     extra: {
       badge: 'CRAWFISH CHAMPION'
     },
@@ -176,7 +176,7 @@ export const slides: SlideData[] = [
   {
     id: 'not-easy',
     type: 'list',
-    duration: 7,
+    duration: 12,
     title: 'Even when it wasn’t easy…',
     list: ['long distance FaceTimes', 'showing up anyway', 'choosing each other on the tired days'],
     theme: 'dark'
@@ -184,7 +184,7 @@ export const slides: SlideData[] = [
   {
     id: 'next-year',
     type: 'list',
-    duration: 8,
+    duration: 12,
     title: 'Coming Next Year…',
     list: ['even more matcha', 'even more food', 'even more photos', 'even more memories'],
     theme: 'love'
@@ -192,7 +192,7 @@ export const slides: SlideData[] = [
   {
     id: 'headline',
     type: 'text',
-    duration: 4,
+    duration: 8,
     title: 'The real headline',
     text: 'But the most important thing coming…',
     theme: 'love'
@@ -200,7 +200,7 @@ export const slides: SlideData[] = [
   {
     id: 'future',
     type: 'future',
-    duration: 8,
+    duration: 12,
     title: 'Years Together (Future)',
     text: 'How many years left together?',
     extra: {
@@ -211,7 +211,7 @@ export const slides: SlideData[] = [
   {
     id: 'final',
     type: 'final',
-    duration: 6,
+    duration: 10,
     title: 'I love you, Ivey :)',
     theme: 'love'
   }
