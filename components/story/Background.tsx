@@ -24,26 +24,15 @@ export default function Background({ theme }: { theme: Theme }) {
 
 function LoveBackground() {
   const [hearts, setHearts] = useState<any[]>([]);
-  const [shapes, setShapes] = useState<any[]>([]);
 
   useEffect(() => {
-    setHearts(Array.from({ length: 12 }).map((_, i) => ({
+    setHearts(Array.from({ length: 20 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
       scale: 0.5 + Math.random(),
-      duration: 20 + Math.random() * 20,
+      duration: 15 + Math.random() * 20,
       delay: Math.random() * 10
-    })));
-
-    setShapes(Array.from({ length: 6 }).map((_, i) => ({
-      id: `shape-${i}`,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: 20 + Math.random() * 40,
-      duration: 25 + Math.random() * 20,
-      delay: Math.random() * 5,
-      type: i % 2 === 0 ? 'circle' : 'triangle'
     })));
   }, []);
 
@@ -55,38 +44,16 @@ function LoveBackground() {
       exit={{ opacity: 0 }}
       transition={{ duration: 1.5 }}
     >
-      {/* Floating Geometry (Midground) */}
-      {shapes.map((s) => (
-        <motion.div
-          key={s.id}
-          className="absolute text-white/5"
-          style={{ left: `${s.x}%`, top: `${s.y}%` }}
-          animate={{
-            y: [0, -40, 0],
-            rotate: [0, 360],
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{
-            duration: s.duration,
-            repeat: Infinity,
-            delay: s.delay,
-            ease: "linear"
-          }}
-        >
-          {s.type === 'circle' ? <Circle size={s.size} /> : <Triangle size={s.size} />}
-        </motion.div>
-      ))}
-
-      {/* Hearts (Foreground/Background mix) */}
+      {/* Floating Hearts only - No geometry */}
       {hearts.map((h) => (
         <motion.div
           key={h.id}
-          className="absolute text-pink-500/20"
+          className="absolute text-pink-500/30"
           style={{ left: `${h.x}%`, top: `${h.y}%` }}
           animate={{
-            y: [0, -150, 0], // Longer travel
+            y: [0, -100, 0], 
             opacity: [0, 1, 0],
-            scale: [h.scale, h.scale * 1.2, h.scale]
+            scale: [h.scale, h.scale * 1.3, h.scale]
           }}
           transition={{
             duration: h.duration,
@@ -217,42 +184,42 @@ function FireworksBackground() {
 function GeometryBackground() {
   return (
     <motion.div 
-      className="absolute inset-0 bg-slate-900 overflow-hidden"
+      className="absolute inset-0 bg-gradient-to-br from-violet-900 via-fuchsia-950 to-emerald-900 overflow-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 1 }}
     >
-       {/* Subtle breathing gradient background (Purple & Green) */}
+       {/* Bright, Vivid Anniversary Gradient (Forest Green & Lavender) - Enhanced Visibility */}
        
-       {/* Purple Orb */}
+       {/* Lavender/Purple Orb */}
        <motion.div 
-         className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] bg-purple-500/30 rounded-full blur-[100px]"
+         className="absolute top-[-10%] left-[-10%] w-[90%] h-[90%] bg-purple-500/50 rounded-full blur-[100px]"
          animate={{ 
            scale: [1, 1.2, 1], 
            x: [0, 50, 0], 
            y: [0, 30, 0],
-           opacity: [0.3, 0.5, 0.3] 
+           opacity: [0.5, 0.7, 0.5] 
          }}
          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
        />
        
-       {/* Green Orb */}
+       {/* Forest Green Orb */}
        <motion.div 
-         className="absolute bottom-[-20%] right-[-20%] w-[80%] h-[80%] bg-green-500/20 rounded-full blur-[100px]"
+         className="absolute bottom-[-10%] right-[-10%] w-[90%] h-[90%] bg-emerald-500/50 rounded-full blur-[100px]"
          animate={{ 
            scale: [1, 1.3, 1], 
            x: [0, -50, 0], 
            y: [0, -30, 0],
-           opacity: [0.2, 0.4, 0.2]
+           opacity: [0.4, 0.6, 0.4]
          }}
          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
        />
        
-       {/* Center Accent */}
+       {/* Light Lavender Center Accent */}
        <motion.div 
-         className="absolute top-[30%] left-[30%] w-[60%] h-[60%] bg-indigo-500/10 rounded-full blur-[120px]"
-         animate={{ scale: [1, 1.1, 1], opacity: [0.2, 0.4, 0.2] }}
+         className="absolute top-[20%] left-[20%] w-[60%] h-[60%] bg-violet-400/40 rounded-full blur-[120px]"
+         animate={{ scale: [1, 1.1, 1], opacity: [0.4, 0.6, 0.4] }}
          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
        />
     </motion.div>
