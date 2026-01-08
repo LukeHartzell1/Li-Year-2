@@ -3,7 +3,7 @@
 import { SlideData } from '@/data/slides';
 import { motion, Variants } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { Heart, Camera, MapPin, Utensils, Award, Smile, TrendingUp, Play } from 'lucide-react';
+import { Heart, Award } from 'lucide-react';
 
 // Creative transitions
 const blurIn: Variants = {
@@ -49,6 +49,50 @@ const popIn: Variants = {
   })
 };
 
+// Advanced Text Animation (Word/Letter Stagger)
+const sentenceVariants = {
+  hidden: { opacity: 1 },
+  visible: (delay: number = 0) => ({
+    opacity: 1,
+    transition: { 
+      delayChildren: delay, 
+      staggerChildren: 0.08 
+    }
+  })
+};
+
+const letterVariants = {
+  hidden: { opacity: 0, y: 20, rotateX: 90 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    transition: { type: "spring" as const, damping: 12, stiffness: 200 }
+  }
+};
+
+const AnimatedText = ({ text, className, delay = 0 }: { text: string, className?: string, delay?: number }) => {
+  // Split by words first to keep them together, or characters for cooler effect.
+  // Let's do words to be safe with wrapping.
+  const words = text.split(" ");
+  
+  return (
+    <motion.div 
+      className={cn("flex flex-wrap justify-center gap-x-2 gap-y-1 perspective-1000", className)}
+      variants={sentenceVariants}
+      initial="hidden"
+      animate="visible"
+      custom={delay}
+    >
+      {words.map((word, i) => (
+        <motion.span key={i} variants={letterVariants} className="inline-block transform-style-3d">
+          {word}
+        </motion.span>
+      ))}
+    </motion.div>
+  );
+};
+
 export default function SlideRenderer({ data }: { data: SlideData }) {
   
   // -- COVER SLIDE --
@@ -65,15 +109,13 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
           <Heart className="w-20 h-20 text-white fill-white" />
         </motion.div>
         
-        <motion.h1 
-          className="text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-300 leading-tight"
-          variants={blurIn}
-          custom={1.2}
-          initial="hidden"
-          animate="visible"
-        >
-          {data.title}
-        </motion.h1>
+        {data.title && (
+          <AnimatedText 
+            text={data.title} 
+            className="text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-300 leading-tight"
+            delay={1.2}
+          />
+        )}
         
         <motion.p 
           className="text-3xl font-light text-white/90 tracking-wide"
@@ -90,6 +132,8 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
 
   // -- STAT SLIDE --
   if (data.type === 'stat') {
+    const isLongStat = (data.stat?.length || 0) > 20;
+
     return (
       <div className="h-full flex flex-col justify-center px-4">
         {data.title && (
@@ -104,15 +148,15 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
           </motion.h2>
         )}
         
-        <motion.div 
-          className="text-6xl font-black mb-8 leading-tight tracking-tight text-white drop-shadow-lg"
-          variants={blurIn}
-          custom={data.title ? 1.5 : 0.5}
-          initial="hidden"
-          animate="visible"
-        >
-          {data.stat}
-        </motion.div>
+        {data.stat && (
+          <div className="mb-8 drop-shadow-lg">
+             <AnimatedText 
+               text={data.stat}
+               className={cn("font-black leading-tight tracking-tight text-white", isLongStat ? "text-4xl" : "text-6xl")}
+               delay={data.title ? 1.5 : 0.5}
+             />
+          </div>
+        )}
         
         {data.extra?.stats && (
            <div className="space-y-8 mb-10">
@@ -189,15 +233,14 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
            transition={{ delay: 1.5, duration: 1.2, type: "spring", bounce: 0.4 }}
         >
            <div className="absolute inset-0 bg-black/20" />
-           <motion.h1 
-             className="text-5xl font-black text-white relative z-10 p-4 leading-snug"
-             variants={popIn}
-             custom={2.5}
-             initial="hidden"
-             animate="visible"
-           >
-             {data.extra?.revealText}
-           </motion.h1>
+           {/* Replace simple text with animated text inside the card */}
+           <div className="relative z-10 p-4">
+              <AnimatedText 
+                 text={data.extra?.revealText || ""}
+                 className="text-5xl font-black text-white leading-snug"
+                 delay={2.5}
+              />
+           </div>
         </motion.div>
 
         <motion.p 
@@ -215,11 +258,12 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
 
   // -- LIST SLIDE --
   if (data.type === 'list') {
-    // Reverse logic: show last item first (count down 3, 2, 1)
-    // Actually, "display 3 then 2 then 1" means show the item ranked #3 first.
-    // If list is [Top1, Top2, Top3], we want to show Top3, then Top2, then Top1.
-    const reversedList = [...(data.list || [])].reverse();
-    const totalItems = data.list?.length || 0;
+    // We want to DISPLAY 1, 2, 3 (top to bottom)
+    // But REVEAL 3, 2, 1 (Rank 3 first, Rank 1 last)
+    
+    // Normal order for rendering: [Rank 1, Rank 2, Rank 3] (from data.list)
+    const listItems = data.list || [];
+    const totalItems = listItems.length;
 
     return (
       <div className="h-full flex flex-col pt-24 px-6">
@@ -234,19 +278,28 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
         </motion.h2>
 
         <div className="space-y-8 flex-1">
-          {reversedList.map((item, i) => {
-            // Calculate original rank (1-based)
-            // If total 3:
-            // i=0 (was last) -> Rank 3
-            // i=1 -> Rank 2
-            // i=2 -> Rank 1
-            const rank = totalItems - i;
+          {listItems.map((item, i) => {
+            const rank = i + 1;
+            // Delay logic:
+            // i=0 (Rank 1): Should reveal LAST. Delay = Base + (Total - 1 - i) * Step? No.
+            // We want Rank 3 (index 2) to reveal FIRST.
+            // We want Rank 1 (index 0) to reveal LAST.
             
+            // index 2 -> delay small
+            // index 0 -> delay large
+            // delay = Base + (totalItems - 1 - i) * step
+            
+            // Example: Total 3.
+            // i=2: (3-1-2) = 0 * step. (Earliest)
+            // i=0: (3-1-0) = 2 * step. (Latest)
+            
+            const delay = 1.5 + (totalItems - 1 - i) * 1.5;
+
             return (
               <motion.div
                 key={item}
                 variants={slideUp}
-                custom={1.5 + i * 1.5} // Slower stagger
+                custom={delay} 
                 initial="hidden"
                 animate="visible"
                 className="flex items-center gap-6 text-3xl font-bold"
@@ -386,7 +439,7 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
   // -- FINAL SLIDE --
   if (data.type === 'final') {
     return (
-      <div className="h-full flex flex-col items-center justify-center text-center px-6 relative overflow-hidden">
+      <div className="h-full flex flex-col items-center justify-center text-center px-6 relative">
         {/* Background explosion for final slide */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
            <motion.div 
@@ -395,19 +448,18 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
               transition={{ duration: 3, ease: "easeOut" }}
               className="text-pink-600/30"
            >
-              <Heart size={400} fill="currentColor" />
+              {/* Reduced size to prevent clipping issues on some screens, or rely on flex center */}
+              <Heart size={300} fill="currentColor" />
            </motion.div>
         </div>
 
-        <motion.h1 
-          className="text-6xl font-black mb-12 leading-tight relative z-10 drop-shadow-[0_0_25px_rgba(236,72,153,0.8)]"
-          variants={popIn}
-          custom={0.5}
-          initial="hidden"
-          animate="visible"
-        >
-          {data.title}
-        </motion.h1>
+        <div className="relative z-10">
+          <AnimatedText 
+            text={data.title || ""}
+            className="text-6xl font-black mb-12 leading-tight drop-shadow-[0_0_25px_rgba(236,72,153,0.8)]"
+            delay={0.5}
+          />
+        </div>
         
         {data.text && (
            <motion.p 
@@ -429,15 +481,11 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
     return (
       <div className="h-full flex flex-col items-center justify-center text-center px-6">
         {data.title && (
-          <motion.h1 
+          <AnimatedText 
+            text={data.title}
             className="text-5xl font-black mb-12 leading-tight"
-            variants={blurIn}
-            custom={0.5}
-            initial="hidden"
-            animate="visible"
-          >
-            {data.title}
-          </motion.h1>
+            delay={0.5}
+          />
         )}
         <motion.p 
           className="text-3xl font-light text-white/90 leading-relaxed"
@@ -470,20 +518,20 @@ export default function SlideRenderer({ data }: { data: SlideData }) {
            className="text-[10rem] font-black bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 leading-none filter drop-shadow-[0_0_30px_rgba(236,72,153,0.5)]"
            initial={{ scale: 0, opacity: 0 }}
            animate={{ 
-             scale: [0, 1.2, 1],
+             scale: [1, 1.1, 1], // Subtle pulse
              opacity: 1,
-             rotate: [0, 10, -10, 0], // Subtle wobble
+             // Removed rotation loop, kept color shift/glow
              filter: [
                "hue-rotate(0deg) drop-shadow(0 0 30px rgba(236,72,153,0.5))",
-               "hue-rotate(90deg) drop-shadow(0 0 50px rgba(236,72,153,0.8))",
+               "hue-rotate(45deg) drop-shadow(0 0 50px rgba(236,72,153,0.8))",
                "hue-rotate(0deg) drop-shadow(0 0 30px rgba(236,72,153,0.5))"
              ]
            }}
            transition={{ 
-             delay: 1, 
+             delay: 3.5, // Increased delay significantly
              duration: 4, 
-             times: [0, 0.2, 0.5, 1],
-             repeat: Infinity,
+             times: [0, 0.5, 1],
+             repeat: Number.POSITIVE_INFINITY,
              repeatDelay: 0
            }}
          >
