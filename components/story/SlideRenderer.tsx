@@ -95,15 +95,19 @@ const AnimatedText = ({ text, className, delay = 0, center = true }: { text: str
 };
 
 // Reusable Image Component
-const SlideImage = ({ src, className, delay = 0.5 }: { src: string, className?: string, delay?: number }) => (
+const SlideImage = ({ src, className, delay = 0.5, objectFit = 'cover' }: { src: string, className?: string, delay?: number, objectFit?: 'cover' | 'contain' }) => (
   <motion.div
-    className={cn("relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10 mx-auto", className)}
+    className={cn("relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10 mx-auto bg-black/20", className)}
     initial={{ opacity: 0, scale: 0.9, y: 20 }}
     animate={{ opacity: 1, scale: 1, y: 0 }}
     transition={{ delay, duration: 0.8, ease: "easeOut" }}
   >
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={src} alt="Slide Content" className="w-full h-full object-cover" />
+    <img 
+      src={src} 
+      alt="Slide Content" 
+      className={cn("w-full h-full", objectFit === 'contain' ? 'object-contain' : 'object-cover')} 
+    />
   </motion.div>
 );
 
@@ -275,7 +279,7 @@ function renderSlideContent(data: SlideData) {
         </motion.h3>
 
         <motion.div 
-           className="w-full aspect-square max-w-[320px] rounded-3xl mb-8 shadow-2xl relative overflow-hidden group border border-white/10"
+           className="w-full aspect-[9/16] max-w-[340px] rounded-3xl mb-8 shadow-2xl relative overflow-hidden group border border-white/10 bg-black/20"
            initial={{ rotateY: 90, opacity: 0 }}
            animate={{ rotateY: 0, opacity: 1 }}
            transition={{ delay: 1.5, duration: 1.2, type: "spring", bounce: 0.4 }}
@@ -283,7 +287,7 @@ function renderSlideContent(data: SlideData) {
            {data.image ? (
              // Render Image if available
              // eslint-disable-next-line @next/next/no-img-element
-             <img src={data.image} alt="Persona" className="w-full h-full object-cover" />
+             <img src={data.image} alt="Persona" className="w-full h-full object-contain" />
            ) : (
              // Default Gradient Card
              <div className="w-full h-full bg-gradient-to-tr from-purple-600 to-pink-600 flex items-center justify-center">
@@ -343,8 +347,9 @@ function renderSlideContent(data: SlideData) {
         {data.image && (
           <SlideImage 
             src={data.image} 
-            className="w-full max-w-xs h-48 mb-6 self-start"
+            className="w-full max-w-xs h-96 mb-6 self-start"
             delay={1.0}
+            objectFit="cover" // List images (places) usually look fine with cover, but user asked for "taller". I made container taller.
           />
         )}
 
@@ -414,8 +419,9 @@ function renderSlideContent(data: SlideData) {
         {data.image && (
            <SlideImage 
              src={data.image} 
-             className="w-full max-w-xs h-40 mb-8 object-top"
+             className="w-full max-w-xs h-[500px] mb-8"
              delay={1.0}
+             objectFit="contain"
            />
         )}
         
@@ -502,10 +508,10 @@ function renderSlideContent(data: SlideData) {
     );
   }
   
-  // -- FINAL SLIDE --
+    // -- FINAL SLIDE --
   if (data.type === 'final') {
     return (
-      <div className="h-full flex flex-col items-center justify-center text-center px-6 relative">
+      <div className="h-full flex flex-col items-center justify-center text-center relative w-full overflow-hidden">
         {/* Background explosion for final slide */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
            <motion.div 
@@ -577,7 +583,7 @@ function renderSlideContent(data: SlideData) {
   // -- FUTURE SLIDE --
   if (data.type === 'future') {
     return (
-      <div className="h-full flex flex-col items-center justify-center text-center">
+      <div className="h-full flex flex-col items-center justify-center text-center px-6">
          <motion.h2 
            className="text-3xl font-medium mb-16 text-white/80"
            variants={blurIn}

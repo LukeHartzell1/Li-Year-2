@@ -151,7 +151,7 @@ export default function StoryViewer() {
       </div>
 
       {/* Slide Content */}
-      <div className="relative z-10 w-full h-full flex items-center justify-center p-6">
+      <div className={cn("relative z-10 w-full h-full flex items-center justify-center", currentSlide.type === 'final' ? 'p-0' : 'p-6')}>
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide.id}
@@ -159,7 +159,7 @@ export default function StoryViewer() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.05 }}
             transition={{ duration: 0.4 }}
-            className="w-full max-w-md h-full flex flex-col"
+            className={cn("w-full h-full flex flex-col", currentSlide.type === 'final' ? 'max-w-full' : 'max-w-md')}
           >
             <SlideRenderer data={currentSlide} />
           </motion.div>

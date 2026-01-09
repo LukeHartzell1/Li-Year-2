@@ -104,7 +104,7 @@ export const slides: SlideData[] = [
     id: 'frequent-plays',
     type: 'list',
     duration: 12,
-    title: 'Most Frequent Plays',
+    title: 'Most Frequent Places',
     list: ['Taco Bell', 'Matcha Maiko', 'Dagu'],
     text: 'We were nothing if not consistent…',
     image: '/images/frequent-plays/IMG-20250323-WA0002.jpg',
