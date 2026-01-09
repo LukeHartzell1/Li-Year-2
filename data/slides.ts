@@ -74,7 +74,7 @@ export const slides: SlideData[] = [
     id: 'photo-booth',
     type: 'stat',
     duration: 10,
-    stat: '18 photo booth strips',
+    stat: '36 photo booth strips',
     text: 'Top 1% of couples that used a photobooth.',
     image: '/images/photo-booth-veterans/IMG_1737.HEIC.jpg',
     extra: {
@@ -167,7 +167,7 @@ export const slides: SlideData[] = [
     extra: {
       stats: [
         { label: 'matchas total this year', value: '~135' },
-        { label: 'spent (≈ $11 each)', value: '~$1,485' }
+        { label: 'spent', value: '~$1,485' }
       ]
     },
     text: 'We are singlehandedly causing the matcha shortage.',
