@@ -95,25 +95,34 @@ const AnimatedText = ({ text, className, delay = 0, center = true }: { text: str
 };
 
 // Reusable Image Component
-const SlideImage = ({ src, className, delay = 0.5, objectFit = 'cover', borderStyle = 'default' }: { src: string, className?: string, delay?: number, objectFit?: 'cover' | 'contain', borderStyle?: 'default' | 'tight' }) => (
-  <motion.div
-    className={cn(
-      "relative rounded-2xl overflow-hidden shadow-2xl mx-auto",
-      borderStyle === 'default' ? "border-4 border-white/10 bg-black/20" : "border-2 border-white/20",
-      className
-    )}
-    initial={{ opacity: 0, scale: 0.9, y: 20 }}
-    animate={{ opacity: 1, scale: 1, y: 0 }}
-    transition={{ delay, duration: 0.8, ease: "easeOut" }}
-  >
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img 
-      src={src} 
-      alt="Slide Content" 
-      className={cn("w-full h-full", objectFit === 'contain' ? 'object-contain' : 'object-cover')} 
-    />
-  </motion.div>
-);
+const SlideImage = ({ src, className, delay = 0.5, objectFit = 'cover', borderStyle = 'default' }: { src: string, className?: string, delay?: number, objectFit?: 'cover' | 'contain', borderStyle?: 'default' | 'tight' }) => {
+  const isTight = borderStyle === 'tight';
+
+  return (
+    <motion.div
+      className={cn(
+        "relative rounded-2xl overflow-hidden shadow-2xl mx-auto",
+        borderStyle === 'default' ? "border-4 border-white/10 bg-black/20" : "border-2 border-white/20",
+        // If tight, we want inline-flex or w-fit so it hugs the image.
+        isTight ? "w-fit bg-transparent" : "",
+        className
+      )}
+      initial={{ opacity: 0, scale: 0.9, y: 20 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ delay, duration: 0.8, ease: "easeOut" }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img 
+        src={src} 
+        alt="Slide Content" 
+        className={cn(
+          isTight ? "h-full w-auto" : "w-full h-full",
+          objectFit === 'contain' ? 'object-contain' : 'object-cover'
+        )} 
+      />
+    </motion.div>
+  );
+};
 
 export default function SlideRenderer({ data }: { data: SlideData }) {
   const content = renderSlideContent(data);
@@ -283,7 +292,7 @@ function renderSlideContent(data: SlideData) {
         </motion.h3>
 
         <motion.div 
-           className="w-full aspect-[9/16] max-w-[340px] rounded-3xl mb-8 shadow-2xl relative overflow-hidden group border-2 border-white/20"
+           className="h-[55vh] w-auto rounded-3xl mb-8 shadow-2xl relative overflow-hidden group border-2 border-white/20 mx-auto inline-block"
            initial={{ rotateY: 90, opacity: 0 }}
            animate={{ rotateY: 0, opacity: 1 }}
            transition={{ delay: 1.5, duration: 1.2, type: "spring", bounce: 0.4 }}
@@ -291,10 +300,10 @@ function renderSlideContent(data: SlideData) {
            {data.image ? (
              // Render Image if available
              // eslint-disable-next-line @next/next/no-img-element
-             <img src={data.image} alt="Persona" className="w-full h-full object-contain" />
+             <img src={data.image} alt="Persona" className="h-full w-auto object-cover" />
            ) : (
              // Default Gradient Card
-             <div className="w-full h-full bg-gradient-to-tr from-purple-600 to-pink-600 flex items-center justify-center">
+             <div className="w-[320px] h-[55vh] bg-gradient-to-tr from-purple-600 to-pink-600 flex items-center justify-center">
                 <div className="absolute inset-0 bg-black/20" />
                 <div className="relative z-10 p-4">
                   <AnimatedText 
@@ -423,9 +432,9 @@ function renderSlideContent(data: SlideData) {
         {data.image && (
            <SlideImage 
              src={data.image} 
-             className="w-full max-w-xs h-[500px] mb-8"
+             className="h-[400px] max-w-full mb-8"
              delay={1.0}
-             objectFit="contain"
+             objectFit="contain" // Not used for height but keeping compatible prop
              borderStyle="tight"
            />
         )}
