@@ -95,7 +95,35 @@ const AnimatedText = ({ text, className, delay = 0, center = true }: { text: str
 };
 
 export default function SlideRenderer({ data }: { data: SlideData }) {
-  
+  const content = renderSlideContent(data);
+
+  return (
+    <div className="h-full w-full relative overflow-hidden">
+      {data.image && (
+        <motion.div 
+          className="absolute inset-0 z-0"
+          initial={{ scale: 1.1, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.5 }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img 
+            src={data.image} 
+            alt="Slide background" 
+            className="w-full h-full object-cover opacity-60" 
+          />
+          <div className="absolute inset-0 bg-black/60" /> 
+        </motion.div>
+      )}
+      
+      <div className="relative z-10 h-full w-full">
+        {content}
+      </div>
+    </div>
+  );
+}
+
+function renderSlideContent(data: SlideData) {
   // -- COVER SLIDE --
   if (data.type === 'cover') {
     return (

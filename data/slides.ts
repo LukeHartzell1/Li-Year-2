@@ -46,6 +46,7 @@ export const slides: SlideData[] = [
     duration: 10,
     stat: '32,487 photos taken',
     text: 'Lots of memories, not a whole lot of storage left.',
+    image: '/images/camera-roll-catastrophe/image.jpg',
     theme: 'love'
   },
   {
@@ -62,6 +63,7 @@ export const slides: SlideData[] = [
     duration: 12,
     title: 'Your Couple Persona…',
     text: 'Primary activities: matcha, food, photos.',
+    image: '/images/couple-persona/image.jpg',
     extra: {
       revealText: 'Big-Back Duo'
     },
@@ -73,6 +75,7 @@ export const slides: SlideData[] = [
     duration: 10,
     stat: '18 photo booth strips',
     text: 'Top 1% of couples that used a photobooth.',
+    image: '/images/photo-booth-veterans/image.jpg',
     extra: {
       badge: '🏅 PHOTO BOOTH VETERANS'
     },
@@ -84,6 +87,7 @@ export const slides: SlideData[] = [
     duration: 10,
     stat: '263 miles traveled for photoshoots',
     text: '…and I still got yelled at for the pictures.',
+    image: '/images/photoshoot-commute/image.jpg',
     theme: 'geometry'
   },
   {
@@ -92,6 +96,7 @@ export const slides: SlideData[] = [
     duration: 8,
     title: 'You ate at 177 restaurants…',
     text: '…but these ones really stood out.',
+    image: '/images/restaurant-level-up/image.jpg',
     theme: 'geometry'
   },
   {
@@ -101,6 +106,7 @@ export const slides: SlideData[] = [
     title: 'Most Frequent Plays',
     list: ['Taco Bell', 'Matcha Maiko', 'Dagu'],
     text: 'We were nothing if not consistent…',
+    image: '/images/frequent-plays/image.jpg',
     theme: 'geometry'
   },
   {
@@ -109,6 +115,7 @@ export const slides: SlideData[] = [
     duration: 10,
     title: 'But the BEST Ones Were…',
     list: ['Tabla', 'MonChef 92', 'Haru Ichiban'],
+    image: '/images/best-restaurants/image.jpg',
     theme: 'geometry'
   },
   {
@@ -116,6 +123,7 @@ export const slides: SlideData[] = [
     type: 'stat',
     duration: 14,
     title: 'Halloween Was a Whole Season',
+    image: '/images/halloween-season/image.jpg',
     extra: {
       stats: [
         { label: 'Halloween costumes', value: '4' },
@@ -132,6 +140,7 @@ export const slides: SlideData[] = [
     duration: 15,
     title: 'Top Memes of the Year',
     list: ['Nailong', 'boy', 'Italian brainrot'],
+    image: '/images/meme-leaderboard/image.jpg',
     extra: {
       honorableMention: 'Honorable mention: The girl in the red shirt that was a little too “excited”…',
       tinyLine: '(though only one of us ever found that funny…)'
@@ -166,6 +175,7 @@ export const slides: SlideData[] = [
     type: 'comparison',
     duration: 12,
     title: 'Crawfish Eaten',
+    image: '/images/crawfish-champion/image.jpg',
     leftStat: { label: 'Luke', value: 3 },
     rightStat: { label: 'Ivey', value: 993, isWinner: true },
     extra: {
