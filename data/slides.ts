@@ -38,6 +38,7 @@ export const slides: SlideData[] = [
     duration: 8,
     title: 'Our Year Wrapped',
     subtitle: 'Year 2 of Li',
+    image: '/images/cover/IMG_3457.HEIC.jpg',
     theme: 'love'
   },
   {
@@ -46,7 +47,6 @@ export const slides: SlideData[] = [
     duration: 10,
     stat: '32,487 photos taken',
     text: 'Lots of memories, not a whole lot of storage left.',
-    image: '/images/camera-roll-catastrophe/image.jpg',
     theme: 'love'
   },
   {
@@ -55,6 +55,7 @@ export const slides: SlideData[] = [
     duration: 8,
     stat: '163 side-eyes delivered',
     text: 'A love language, I suppose.',
+    image: '/images/side-eye/20251214_065113_a183c2c4.jpg',
     theme: 'love'
   },
   {
@@ -63,7 +64,7 @@ export const slides: SlideData[] = [
     duration: 12,
     title: 'Your Couple Persona…',
     text: 'Primary activities: matcha, food, photos.',
-    image: '/images/couple-persona/image.jpg',
+    image: '/images/couple-persona/Screenshot_20250526_162913_WhatsApp.jpg',
     extra: {
       revealText: 'Big-Back Duo'
     },
@@ -75,7 +76,7 @@ export const slides: SlideData[] = [
     duration: 10,
     stat: '18 photo booth strips',
     text: 'Top 1% of couples that used a photobooth.',
-    image: '/images/photo-booth-veterans/image.jpg',
+    image: '/images/photo-booth-veterans/IMG_1737.HEIC.jpg',
     extra: {
       badge: '🏅 PHOTO BOOTH VETERANS'
     },
@@ -87,7 +88,7 @@ export const slides: SlideData[] = [
     duration: 10,
     stat: '263 miles traveled for photoshoots',
     text: '…and I still got yelled at for the pictures.',
-    image: '/images/photoshoot-commute/image.jpg',
+    image: '/images/photoshoot-commute/IMG_20250706_172920.jpg',
     theme: 'geometry'
   },
   {
@@ -96,7 +97,7 @@ export const slides: SlideData[] = [
     duration: 8,
     title: 'You ate at 177 restaurants…',
     text: '…but these ones really stood out.',
-    image: '/images/restaurant-level-up/image.jpg',
+    // Image removed as requested
     theme: 'geometry'
   },
   {
@@ -106,7 +107,7 @@ export const slides: SlideData[] = [
     title: 'Most Frequent Plays',
     list: ['Taco Bell', 'Matcha Maiko', 'Dagu'],
     text: 'We were nothing if not consistent…',
-    image: '/images/frequent-plays/image.jpg',
+    image: '/images/frequent-plays/IMG-20250323-WA0002.jpg',
     theme: 'geometry'
   },
   {
@@ -115,7 +116,7 @@ export const slides: SlideData[] = [
     duration: 10,
     title: 'But the BEST Ones Were…',
     list: ['Tabla', 'MonChef 92', 'Haru Ichiban'],
-    image: '/images/best-restaurants/image.jpg',
+    image: '/images/best-restaurants/20250404_194428(1)(1).jpg',
     theme: 'geometry'
   },
   {
@@ -123,7 +124,7 @@ export const slides: SlideData[] = [
     type: 'stat',
     duration: 14,
     title: 'Halloween Was a Whole Season',
-    image: '/images/halloween-season/image.jpg',
+    image: '/images/halloween-season/IMG_3134.JPG',
     extra: {
       stats: [
         { label: 'Halloween costumes', value: '4' },
@@ -140,7 +141,7 @@ export const slides: SlideData[] = [
     duration: 15,
     title: 'Top Memes of the Year',
     list: ['Nailong', 'boy', 'Italian brainrot'],
-    image: '/images/meme-leaderboard/image.jpg',
+    image: '/images/meme-leaderboard/Screenshot 2026-01-09 at 12.05.31 AM.png',
     extra: {
       honorableMention: 'Honorable mention: The girl in the red shirt that was a little too “excited”…',
       tinyLine: '(though only one of us ever found that funny…)'
@@ -154,6 +155,7 @@ export const slides: SlideData[] = [
     stat: '1,763 minutes watched',
     title: 'Love Island Watch Time',
     text: '…and many more minutes of Love Island TikToks watched and sent.',
+    image: '/images/love-island/Screenshot_20250618_234017_TikTok.jpg',
     theme: 'love'
   },
   {
@@ -161,6 +163,7 @@ export const slides: SlideData[] = [
     type: 'stat',
     duration: 12,
     title: 'Matcha Meisters',
+    image: '/images/matcha/20250405_142828.jpg',
     extra: {
       stats: [
         { label: 'matchas total this year', value: '~135' },
@@ -175,7 +178,7 @@ export const slides: SlideData[] = [
     type: 'comparison',
     duration: 12,
     title: 'Crawfish Eaten',
-    image: '/images/crawfish-champion/image.jpg',
+    image: '/images/crawfish-champion/20250421_192550.jpg',
     leftStat: { label: 'Luke', value: 3 },
     rightStat: { label: 'Ivey', value: 993, isWinner: true },
     extra: {
