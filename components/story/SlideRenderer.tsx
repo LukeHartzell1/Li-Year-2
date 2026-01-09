@@ -95,9 +95,13 @@ const AnimatedText = ({ text, className, delay = 0, center = true }: { text: str
 };
 
 // Reusable Image Component
-const SlideImage = ({ src, className, delay = 0.5, objectFit = 'cover' }: { src: string, className?: string, delay?: number, objectFit?: 'cover' | 'contain' }) => (
+const SlideImage = ({ src, className, delay = 0.5, objectFit = 'cover', borderStyle = 'default' }: { src: string, className?: string, delay?: number, objectFit?: 'cover' | 'contain', borderStyle?: 'default' | 'tight' }) => (
   <motion.div
-    className={cn("relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10 mx-auto bg-black/20", className)}
+    className={cn(
+      "relative rounded-2xl overflow-hidden shadow-2xl mx-auto",
+      borderStyle === 'default' ? "border-4 border-white/10 bg-black/20" : "border-2 border-white/20",
+      className
+    )}
     initial={{ opacity: 0, scale: 0.9, y: 20 }}
     animate={{ opacity: 1, scale: 1, y: 0 }}
     transition={{ delay, duration: 0.8, ease: "easeOut" }}
@@ -279,7 +283,7 @@ function renderSlideContent(data: SlideData) {
         </motion.h3>
 
         <motion.div 
-           className="w-full aspect-[9/16] max-w-[340px] rounded-3xl mb-8 shadow-2xl relative overflow-hidden group border border-white/10 bg-black/20"
+           className="w-full aspect-[9/16] max-w-[340px] rounded-3xl mb-8 shadow-2xl relative overflow-hidden group border-2 border-white/20"
            initial={{ rotateY: 90, opacity: 0 }}
            animate={{ rotateY: 0, opacity: 1 }}
            transition={{ delay: 1.5, duration: 1.2, type: "spring", bounce: 0.4 }}
@@ -422,6 +426,7 @@ function renderSlideContent(data: SlideData) {
              className="w-full max-w-xs h-[500px] mb-8"
              delay={1.0}
              objectFit="contain"
+             borderStyle="tight"
            />
         )}
         
@@ -527,7 +532,7 @@ function renderSlideContent(data: SlideData) {
         <div className="relative z-10 max-w-md">
           <AnimatedText 
             text={data.title || ""}
-            className="text-5xl font-black mb-8 leading-tight drop-shadow-[0_0_25px_rgba(236,72,153,0.8)]"
+            className="text-4xl font-black mb-8 leading-tight drop-shadow-[0_0_25px_rgba(236,72,153,0.8)]"
             delay={0.5}
           />
         </div>
